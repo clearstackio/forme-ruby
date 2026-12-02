@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-02)
 
 ### Added
 
@@ -8,6 +8,13 @@
   built in the pinned UBI 8 arm64 image on native ARM runners. CI installs the
   same package and renders on RHEL 8, 9 and 10, Ubuntu 24.04 and 26.04 and
   Ruby 3.3, 3.4 and 4.0. Releases now promote four packages.
+
+### Changed
+
+- Update the native `base64` dependency to 0.23.1 and the `json` development
+  dependency to 3.2.0.
+- Move `actions/checkout` to v7.0.1, `actions/attest-build-provenance` to
+  v4.2.2 and `actions/dependency-review-action` to v5.0.1.
 
 ### Security
 
