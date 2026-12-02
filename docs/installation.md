@@ -11,6 +11,7 @@ CRuby 3.3 or later. Rails is optional.
 | --- | --- |
 | `arm64-darwin` | macOS 15 or later on Apple Silicon. |
 | `x86_64-linux-gnu` | Linux AMD64 with glibc 2.28 or later. |
+| `aarch64-linux-gnu` | Linux ARM64 with glibc 2.28 or later. |
 | `ruby` source gem or Git checkout | Rust/Cargo 1.94.0, a C linker, make and network access to the pinned Git and crates.io dependencies. |
 
 Native gems need no compiler and no system Forme library.

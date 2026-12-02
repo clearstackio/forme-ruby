@@ -38,7 +38,8 @@ File.binwrite("hello.pdf", pdf)
 ## Requirements
 
 - Ruby 3.3 or later.
-- Native gems: macOS 15+ on Apple Silicon, or Linux AMD64 with glibc 2.28+.
+- Native gems: macOS 15+ on Apple Silicon, or Linux AMD64 or ARM64 with glibc
+  2.28+.
 - Source gem: Rust/Cargo 1.94.0, a C linker, make and network access to the
   locked upstream dependencies.
 

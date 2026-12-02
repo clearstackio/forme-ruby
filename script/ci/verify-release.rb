@@ -4,7 +4,7 @@ require "rubygems/package"
 require_relative "../../lib/forme_pdf/version"
 
 packages = Dir["pkg/*.gem"]
-abort "Expected exactly three packages" unless packages.size == 3
+abort "Expected exactly four packages" unless packages.size == 4
 platforms = packages.map do |file|
   package = Gem::Package.new(file)
   package.verify
@@ -22,5 +22,5 @@ platforms = packages.map do |file|
   end
   platform
 end
-abort "Unexpected or duplicate platform packages" unless platforms.sort == %w[arm64-darwin ruby x86_64-linux-gnu]
-puts "Validated source, macOS ARM and Linux AMD64 release packages"
+abort "Unexpected or duplicate platform packages" unless platforms.sort == %w[aarch64-linux-gnu arm64-darwin ruby x86_64-linux-gnu]
+puts "Validated source, macOS ARM, Linux ARM64 and Linux AMD64 release packages"
