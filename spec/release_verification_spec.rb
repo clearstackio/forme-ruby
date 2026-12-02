@@ -40,7 +40,7 @@ RSpec.describe "Release CI provenance validation" do
     Dir.mktmpdir("forme-release") do |directory|
       _, error, status = Open3.capture3(RbConfig.ruby, verifier, chdir: directory)
       expect(status.success?).to be(false)
-      expect(error).to include("Expected exactly three packages")
+      expect(error).to include("Expected exactly four packages")
     end
   end
 end
@@ -81,26 +81,32 @@ RSpec.describe "Release package inventory validation" do
     end
   end
 
-  it "accepts the exact source and two native platforms" do
-    _, error, status = verify_packages(%w[ruby arm64-darwin x86_64-linux-gnu])
+  it "accepts the exact source and three native platforms" do
+    _, error, status = verify_packages(%w[ruby arm64-darwin aarch64-linux-gnu x86_64-linux-gnu])
     expect(status.success?).to be(true), error
   end
 
   it "rejects duplicate platforms" do
-    _, error, status = verify_packages(%w[ruby arm64-darwin arm64-darwin])
+    _, error, status = verify_packages(%w[ruby arm64-darwin arm64-darwin x86_64-linux-gnu])
     expect(status.success?).to be(false)
     expect(error).to include("Unexpected or duplicate platform")
   end
 
   it "rejects packages from another version" do
-    _, error, status = verify_packages(%w[ruby arm64-darwin x86_64-linux-gnu], version: "9.9.9")
+    _, error, status = verify_packages(%w[ruby arm64-darwin aarch64-linux-gnu x86_64-linux-gnu], version: "9.9.9")
     expect(status.success?).to be(false)
     expect(error).to include("Unexpected name or version")
   end
 
   it "rejects packages without the license" do
-    _, error, status = verify_packages(%w[ruby arm64-darwin x86_64-linux-gnu], include_license: false)
+    _, error, status = verify_packages(%w[ruby arm64-darwin aarch64-linux-gnu x86_64-linux-gnu], include_license: false)
     expect(status.success?).to be(false)
     expect(error).to include("Missing LICENSE")
+  end
+
+  it "rejects a release without the Linux ARM64 package" do
+    _, error, status = verify_packages(%w[ruby arm64-darwin x86_64-linux-gnu])
+    expect(status.success?).to be(false)
+    expect(error).to include("Expected exactly four packages")
   end
 end

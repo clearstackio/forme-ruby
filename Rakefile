@@ -23,8 +23,8 @@ task :package, [:kind] do |_task, args|
     abort "Run rake compile first" if libraries.empty?
     platform = Gem::Platform.local
     abort "Musl binaries are not supported" if platform.to_s.include?("musl") || RbConfig::CONFIG["host_os"].include?("musl")
-    platform = Gem::Platform.new("x86_64-linux-gnu") if platform.cpu == "x86_64" && platform.os == "linux"
-    supported = (platform.cpu == "arm64" && platform.os == "darwin") || platform.to_s == "x86_64-linux-gnu"
+    platform = Gem::Platform.new("#{platform.cpu}-linux-gnu") if %w[x86_64 aarch64].include?(platform.cpu) && platform.os == "linux"
+    supported = (platform.cpu == "arm64" && platform.os == "darwin") || %w[x86_64-linux-gnu aarch64-linux-gnu].include?(platform.to_s)
     abort "Unsupported binary platform #{platform}" unless supported
     spec.platform = (platform.os == "darwin") ? Gem::Platform.new("arm64-darwin") : platform
     spec.extensions = []
