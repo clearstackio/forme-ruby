@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- Native `aarch64-linux-gnu` gem for Linux ARM64 with glibc 2.28 or later,
+  built in the pinned UBI 8 arm64 image on native ARM runners. CI installs the
+  same package and renders on RHEL 8, 9 and 10, Ubuntu 24.04 and 26.04 and
+  Ruby 3.3, 3.4 and 4.0. Releases now promote four packages.
+
 ### Security
 
 - The Release workflow runs `sigstore-cli` 0.2.3 and `rubygems-await` 0.5.4

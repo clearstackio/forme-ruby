@@ -1,6 +1,6 @@
 # Publishes to rubygems.org with trusted publishing (OIDC, no API key) and
 # Sigstore attestations when a `v*` tag matching version.rb is pushed. It
-# promotes the three packages built and qualified by the successful master-branch
+# promotes the four packages built and qualified by the successful master-branch
 # CI run for the tagged commit; it never rebuilds them. The rubygems.org trusted
 # publisher names this workflow and the `rubygems` environment.
 name: Release

@@ -21,8 +21,9 @@ Local preparation does not authorize a push, tag or RubyGems publication.
 ## Qualify the release commit
 
 After a separately authorized GitHub push, require successful `ci.yml` for that
-exact `master` commit, including every package installation job. Review the three
-intended artifacts: `ruby`, `arm64-darwin` and `x86_64-linux-gnu`. The
+exact `master` commit, including every package installation job. Review the four
+intended artifacts: `ruby`, `arm64-darwin`, `x86_64-linux-gnu` and
+`aarch64-linux-gnu`. The
 [installation requirements](installation.md) must match what CI qualifies.
 
 The initial history consolidation is complete. Branch `archive/pre-0.1.0-squash`
@@ -54,7 +55,7 @@ Pushing a `v*` tag publishes. `release.yml` runs on the tag and:
 
 1. checks the tag equals `v` plus `FormePDF::VERSION`;
 2. finds the successful `ci.yml` run on `master` for the tagged commit and
-   downloads its three packages, rebuilding nothing;
+   downloads its four packages, rebuilding nothing;
 3. validates names, versions, platforms, license files and build hooks;
 4. records a GitHub build-provenance attestation for those packages;
 5. creates the GitHub release with the packages and `SHA256SUMS`, or, when the
@@ -70,8 +71,8 @@ and our other gems:
 3. Commit to `master` and wait for CI to pass on that commit.
 4. Tag and push: `git tag vX.Y.Z && git push origin master vX.Y.Z`.
 
-Treat the tag push as publication, not a dry run. Afterward, verify all three
-platforms and their attestations on RubyGems and install from RubyGems in a clean
+Treat the tag push as publication, not a dry run. Afterward, verify all four
+packages and their attestations on RubyGems and install from RubyGems in a clean
 environment. Partial publication cannot be overwritten: inspect which platforms
 succeeded before deciding how to recover. Update consumer Gemfiles only after
 the version is available and qualified.
